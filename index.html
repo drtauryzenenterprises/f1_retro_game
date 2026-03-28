@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro F1 32-Bit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="ui">
+        <div id="leftUI">
+            <div id="speedometer"><span id="speed">0</span> KM/H</div>
+            <div id="gearIndicator">GEAR: LOW</div>
+            <div id="positionIndicator">POS: ---</div>
+            <div id="lapIndicator">LAP: 1/2</div>
+            <div id="timeIndicator">TIME: 40.00</div>
+            <div id="levelIndicator">LEVEL: 1</div>
+            <div id="drsIndicator" style="display:none;">DRS: READY</div>
+            <div id="boostBarContainer" style="display:none;">
+                <div id="boostBarFill"></div>
+            </div>
+        </div>
+        <div id="rightUI">
+            <!-- Minimap drawn via JS on main canvas or separate canvas. 
+                 Since JS draws it on main canvas, we just leave rightUI empty or text -->
+            <div id="mapLabel">TRACK MAP</div>
+        </div>
+    </div>
+    
+    <div id="controls-hint">
+        WASD: Drive | SPACE: Gear | E: DRS Boost | ESC: Pause | M: Mute
+    </div>
+
+    <button id="fullscreenBtn">F: FULLSCREEN</button>
+
+    <div id="messageBox">
+        <h1 id="title">RETRO F1 RACING</h1>
+        
+        <div id="welcomeMenu" style="display:none;">
+            <h2>WELCOME PLAYER</h2>
+            <div class="blink-text" style="margin-top: 30px; font-size: 16px; color: #ff0;">
+                > CONTINUE <
+            </div>
+            <div style="margin-top: 15px; font-size: 12px; color: #fff;">
+                Press ENTER
+            </div>
+        </div>
+
+        <div id="nameMenu" style="display:none;">
+            <div>ENTER YOUR NAME:</div>
+            <div id="playerNameDisplay" style="margin: 20px 0; font-size: 24px; color: #0f0; border-bottom: 2px solid #ccc; min-height: 24px;"></div>
+            <div id="nameError" style="color: #f00; font-size: 14px; min-height: 14px;"></div>
+            <div class="blink-text" style="margin-top: 25px; font-size: 14px; color: #ff0;">
+                Press ENTER when done
+            </div>
+        </div>
+
+        <div id="teamSelectMenu" style="display:none;">
+            <div>SELECT YOUR TEAM:</div>
+            <div style="margin-top: 15px;">
+                <div id="teamOption0" class="skill-option selected">> MERCEDES F1 <</div>
+                <div id="teamOption1" class="skill-option">  REDBULL ORACLE F1  </div>
+                <div id="teamOption2" class="skill-option">  MCLAREN F1  </div>
+                <div id="teamOption3" class="skill-option">  ASTON MARTIN F1  </div>
+                <div id="teamOption4" class="skill-option">  FERRARI F1  </div>
+            </div>
+            <div class="blink-text" style="margin-top: 25px; font-size: 14px; color: #ff0;">
+                Use W/S to Select, ENTER to Confirm
+            </div>
+        </div>
+
+        <div id="tutorialMenu" style="display:none; text-align: left;">
+            <div id="tutorialDialogContainer" style="display:flex; align-items: flex-start; margin-bottom: 20px;">
+                <div id="tutorialAvatar" class="avatar" style="background-color: #f00; flex-shrink: 0;"></div>
+                <div style="margin-left: 15px;">
+                    <div id="tutorialSpeaker" style="color: #f00; font-size: 16px; margin-bottom: 10px;">MANAGER:</div>
+                    <div id="tutorialText" style="font-size: 12px; line-height: 1.8;">Text</div>
+                </div>
+            </div>
+            <div class="blink-text" style="margin-top: 30px; text-align: center; font-size: 14px; color: #ff0;">
+                Press ENTER to Continue
+            </div>
+        </div>
+
+        <div id="skillSelect" style="display:none;">
+            <div>SKILL LEVEL (USE A/D)</div>
+            <div style="margin-top: 15px;">
+                <span id="skill1" class="skill-option">> 1 <</span>
+                <span id="skill2" class="skill-option">  2  </span>
+                <span id="skill3" class="skill-option">  3  </span>
+            </div>
+            <div class="blink-text" style="margin-top: 25px; font-size: 14px; color: #ff0;">
+                Press ENTER to Start
+            </div>
+        </div>
+
+        <div id="winMenu" style="display:none;">
+            <div style="margin-top: 25px; font-size: 24px; color: #ff0;" class="blink-fast">
+                > CONTINUE <
+            </div>
+            <div style="margin-top: 15px; font-size: 14px; color: #fff;">
+                Press ENTER for Next Level
+            </div>
+        </div>
+
+        <div id="gameOverMenu" style="display:none;">
+            <div class="blink-text" style="margin-top: 25px; font-size: 14px; color: #ff0;">
+                Press ENTER to Retry
+            </div>
+        </div>
+    </div>
+
+    <!-- Pause Menu Overlay -->
+    <div id="pauseOverlay" style="display:none;">
+        <div id="pauseBox">
+            <h1 id="pauseTitle">PAUSED</h1>
+            <div class="pause-option" id="pauseResume">> RESUME <</div>
+            <div class="pause-option" id="pauseRestart">  RESTART  </div>
+            <div class="pause-option" id="pauseQuit">  QUIT  </div>
+            <div style="margin-top: 20px; font-size: 10px; color: #aaa;">W/S to Select, ENTER to Confirm</div>
+        </div>
+    </div>
+
+    <!-- Race Countdown Overlay -->
+    <div id="countdownOverlay" style="display:none;">
+        <div id="countdownText">3</div>
+    </div>
+    
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    margin: 0;
+    background-color: #111;
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+}
+
+#ui {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 9999;
+    width: calc(100% - 40px);
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    gap: 10px;
+}
+
+#leftUI {
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#rightUI {
+    text-align: right;
+    font-size: clamp(12px, 2vw, 20px);
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+#mapLabel {
+    color: #fff;
+    font-size: clamp(10px, 1.5vw, 16px);
+    text-shadow: 2px 2px 0 #000;
+}
+
+#speedometer {
+    color: #ff3333;
+    font-size: clamp(14px, 2.5vw, 28px);
+    text-shadow: 3px 3px 0 #000;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#speed {
+    font-size: clamp(18px, 4vw, 40px);
+    color: #fff;
+    display: inline !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#gearIndicator {
+    color: #ffd700;
+    font-size: clamp(14px, 2.5vw, 28px);
+    text-shadow: 3px 3px 0 #000;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#positionIndicator {
+    color: #ff6b00;
+    font-size: clamp(14px, 2.5vw, 28px);
+    text-shadow: 3px 3px 0 #000;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+#lapIndicator, #timeIndicator, #levelIndicator {
+    font-size: clamp(14px, 2.5vw, 28px);
+    text-shadow: 3px 3px 0 #000;
+    color: #33ccff;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* DRS Indicator */
+#drsIndicator {
+    font-size: clamp(12px, 2vw, 22px);
+    text-shadow: 3px 3px 0 #000;
+    color: #0f0;
+    transition: color 0.3s;
+}
+
+#drsIndicator.active {
+    color: #ff0;
+    animation: drs-pulse 0.3s infinite;
+}
+
+#drsIndicator.cooldown {
+    color: #f55;
+}
+
+@keyframes drs-pulse {
+    0%, 100% { text-shadow: 3px 3px 0 #000, 0 0 10px #ff0; }
+    50% { text-shadow: 3px 3px 0 #000, 0 0 20px #ff0, 0 0 40px #ff0; }
+}
+
+/* Boost Bar */
+#boostBarContainer {
+    width: 150px;
+    height: 12px;
+    background: #333;
+    border: 2px solid #888;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+#boostBarFill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #0f0, #0f0);
+    transition: width 0.1s linear;
+}
+
+#boostBarFill.boosting {
+    background: linear-gradient(90deg, #ff0, #f80);
+}
+
+#boostBarFill.cooldown {
+    background: linear-gradient(90deg, #f33, #a00);
+}
+
+#controls-hint {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-size: clamp(8px, 1.2vw, 14px);
+    color: #aaa;
+    text-shadow: 1px 1px 0 #000;
+    z-index: 9999;
+}
+
+#messageBox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border: 4px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #000;
+    width: 600px;
+}
+
+#title {
+    color: #f00;
+    text-shadow: 4px 4px 0 #500;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.skill-option {
+    margin: 0 10px;
+    font-size: 20px;
+    color: #aaa;
+}
+
+.skill-option.selected {
+    color: #0f0;
+}
+
+.blink-text {
+    animation: blink 1s infinite;
+}
+
+.blink-fast {
+    animation: blink-fast 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes blink-fast {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+canvas {
+    border: 6px solid #444;
+    background-color: #87CEEB;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    image-rendering: auto;
+    border-radius: 5px;
+    max-width: 100vw;
+    max-height: 100vh;
+    z-index: 1;
+    position: relative;
+}
+
+canvas:fullscreen {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    border-radius: 0;
+    z-index: 1;
+}
+
+/* Fullscreen styles */
+body.fullscreen-mode {
+    width: 100vw;
+    height: 100vh;
+}
+
+#fullscreenBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #0f0;
+    border: 2px solid #0f0;
+    padding: clamp(6px, 1vw, 12px) clamp(8px, 1.5vw, 16px);
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 1.5vw, 16px);
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Tutorial avatars */
+.avatar {
+    width: 64px;
+    height: 64px;
+    border: 4px solid #fff;
+    border-radius: 8px;
+}
+
+.avatar.manager-face {
+    background-image: url('manager.png');
+    background-size: cover;
+    background-position: center;
+    background-color: transparent !important;
+}
+
+/* ===== PAUSE MENU ===== */
+#pauseOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+#pauseBox {
+    background: rgba(0, 0, 0, 0.95);
+    border: 4px solid #ff0;
+    border-radius: 12px;
+    padding: 40px 60px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 255, 0, 0.3), inset 0 0 20px rgba(255, 255, 0, 0.05);
+}
+
+#pauseTitle {
+    color: #ff0;
+    font-size: 36px;
+    text-shadow: 4px 4px 0 #550, 0 0 20px rgba(255, 255, 0, 0.5);
+    margin-bottom: 30px;
+    animation: pause-glow 2s ease-in-out infinite;
+}
+
+@keyframes pause-glow {
+    0%, 100% { text-shadow: 4px 4px 0 #550, 0 0 20px rgba(255, 255, 0, 0.3); }
+    50% { text-shadow: 4px 4px 0 #550, 0 0 40px rgba(255, 255, 0, 0.6); }
+}
+
+.pause-option {
+    font-size: 18px;
+    color: #aaa;
+    margin: 12px 0;
+    padding: 8px 20px;
+    transition: color 0.15s, text-shadow 0.15s;
+    cursor: pointer;
+}
+
+.pause-option.selected {
+    color: #0f0;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+/* ===== COUNTDOWN OVERLAY ===== */
+#countdownOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+#countdownText {
+    font-size: 140px;
+    color: #fff;
+    text-shadow:
+        6px 6px 0 #000,
+        0 0 40px rgba(255, 0, 0, 0.8),
+        0 0 80px rgba(255, 0, 0, 0.4);
+    animation: countdown-pop 0.8s ease-out;
+}
+
+#countdownText.go {
+    color: #0f0;
+    text-shadow:
+        6px 6px 0 #000,
+        0 0 40px rgba(0, 255, 0, 0.8),
+        0 0 80px rgba(0, 255, 0, 0.4);
+}
+
+@keyframes countdown-pop {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+    30% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    80% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* ===== MUTE INDICATOR ===== */
+#muteIndicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 12px;
+    color: #888;
+    z-index: 9999;
+    text-shadow: 1px 1px 0 #000;
+}
